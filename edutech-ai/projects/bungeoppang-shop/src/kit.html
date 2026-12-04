@@ -78,8 +78,8 @@
 
   /* 붕어빵 만들기 */
   .fishpage { justify-content: space-evenly }
-  .fishrow { display: flex; justify-content: space-between; width: 100% }
-  .fishrow img { width: 92mm }
+  .fishpage img { width: 176mm }
+  .fishpage .fold { width: 100%; border-top: .45mm dashed #555 }
 
   /* 봉투 */
   .bag-half { width: 210mm; height: 148.5mm; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3mm }
@@ -207,10 +207,11 @@
   </div>
 </section>
 
-<!-- 붕어빵 모양 : 왼쪽 앞, 오른쪽 뒤 -->
-<section class="page fishpage">
-  <div class="fishrow"><img src="../assets/img/fish.png" alt=""><img class="flip" src="../assets/img/fish.png" alt=""></div>
-  <div class="fishrow"><img src="../assets/img/fish.png" alt=""><img class="flip" src="../assets/img/fish.png" alt=""></div>
+<!-- 붕어빵 모양 : 1인 1장 × 15장. 위가 앞, 아래가 뒤 -->
+<section class="page fishpage" id="fish-template">
+  <img src="../assets/img/fish.png" alt="">
+  <div class="fold"></div>
+  <img class="flip" src="../assets/img/fish.png" alt="">
 </section>
 
 <!-- 붕어빵 봉투 : 가운데 점선에서 반 접기 -->
@@ -277,6 +278,14 @@
 
   // 동전 24개
   document.getElementById('coins').innerHTML = `<span class="coin"><img ${img}fish.png" alt=""></span>`.repeat(24);
+
+  // 붕어빵 도안 15장 (15명 1인 1장)
+  const fishPage = document.getElementById('fish-template');
+  for (let i = 1; i < 15; i++) {
+    const copy = fishPage.cloneNode(true);
+    copy.removeAttribute('id');
+    fishPage.after(copy);
+  }
 
   // 속이 빈 글자: 위에 흰 글자를 한 번 더 겹쳐 테두리만 남깁니다
   document.querySelectorAll('.hol').forEach(el => el.dataset.t = el.innerText);
