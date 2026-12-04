@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>우리 반 붕어빵 가게 도안</title>
+<link rel="stylesheet" href="fonts/jua/index.css">
+<link rel="stylesheet" href="fonts/gowun-dodum/index.css">
+<style>
+  @page { size: A4 portrait; margin: 0 }
+  @page land { size: A4 landscape; margin: 0 }
+  * { box-sizing: border-box }
+  html, body { margin: 0; padding: 0; background: #fff; color: #111 }
+  body { font-family: 'Gowun Dodum', sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact }
+  img { display: block }
+  .page { width: 210mm; height: 297mm; padding: 9mm 11mm; position: relative; overflow: hidden;
+          break-after: page; display: flex; flex-direction: column }
+  .page.land { page: land; width: 297mm; height: 210mm }
+  .page.bleed { padding: 0 }
+  .page:last-child { break-after: auto }
+  .jua { font-family: 'Jua', sans-serif }
+  .flip { transform: scaleX(-1) }
+
+  /* 아이들이 색칠하는 속이 빈 글자 */
+  .hol { font-family: 'Jua', sans-serif; position: relative; display: inline-block; color: #fff;
+         -webkit-text-stroke: var(--sw, .1em) #111; line-height: 1.08; white-space: nowrap }
+  .hol::after { content: attr(data-t); position: absolute; left: 0; right: 0; top: 0; text-align: inherit; white-space: pre; color: #fff; -webkit-text-stroke: 0 }
+
+  /* 학생용 머리줄 */
+  .hd { display: flex; align-items: center; gap: 2.5mm; font-family: 'Jua'; font-size: 4.6mm;
+        border-bottom: .5mm solid #111; padding-bottom: 2mm; margin-bottom: 4mm; flex: none }
+  .num { width: 8mm; height: 8mm; border-radius: 50%; background: #111; color: #fff; flex: none;
+         display: inline-flex; align-items: center; justify-content: center; font-family: 'Jua'; font-size: 4.4mm }
+  .hd .name { margin-left: auto }
+  .hd .name i, .line { display: inline-block; width: 36mm; border-bottom: .4mm solid #111; margin-left: 1.5mm; height: 4mm }
+  .sub { font-family: 'Jua'; font-size: 5mm; text-align: center; margin: 1mm 0 3mm }
+
+  .cut { border: .45mm dashed #555 }
+  .hole { position: absolute; width: 6mm; height: 6mm; border: .4mm dashed #555; border-radius: 50% }
+  .glue { background: repeating-linear-gradient(45deg, #fff 0 1.6mm, #bbb 1.6mm 2.1mm) }
+
+  /* 동전 */
+  .coin { width: var(--d, 36mm); height: var(--d, 36mm); border-radius: 50%; border: .6mm solid #111; position: relative;
+          display: inline-flex; flex-direction: column; align-items: center; justify-content: center; flex: none; background: #fff }
+  .coin::before { content: ''; position: absolute; inset: 7%; border: .35mm solid #111; border-radius: 50% }
+  .coin img { width: 56% }
+  .coin b { font-family: 'Jua'; font-weight: normal; font-size: calc(var(--d, 36mm) * .1); margin-top: .5mm }
+
+  /* ── 교사용 안내 ── */
+  .guide { font-size: 3.55mm; line-height: 1.5 }
+  .guide h1 { font-family: 'Jua'; font-weight: normal; font-size: 9mm; margin: 0 0 1mm }
+  .guide h2 { font-family: 'Jua'; font-weight: normal; font-size: 5mm; margin: 4mm 0 1.5mm; display: flex; align-items: center; gap: 2mm }
+  .guide h2::before { content: ''; width: 2.4mm; height: 5mm; background: #111; border-radius: 1mm }
+  .guide p { margin: 0 0 1.2mm }
+  .guide table { width: 100%; border-collapse: collapse; font-size: 3.4mm }
+  .guide th, .guide td { border: .3mm solid #333; padding: 1mm 2mm; text-align: left; vertical-align: top }
+  .guide th { background: #eee; font-weight: bold }
+  .guide .tc { text-align: center }
+  .guide ol { margin: 0; padding-left: 5mm }
+  .guide li { margin-bottom: .8mm }
+  .guide .meta { font-size: 3.4mm; color: #333 }
+  .guide .two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm }
+
+  /* ── ① 간판 글자 카드 ── */
+  .sign { height: 148.5mm; position: relative; display: flex; align-items: center; justify-content: center; padding: 10mm }
+  .sign + .sign { border-top: .45mm dashed #555 }
+  .sign .tag { position: absolute; top: 6mm; left: 0; right: 0; text-align: center; font-family: 'Jua'; font-size: 3.8mm; color: #444 }
+  .sign .who { position: absolute; bottom: 7mm; left: 0; right: 0; text-align: center; font-family: 'Jua'; font-size: 4.2mm }
+  .sign .big { font-size: 112mm; --sw: .07em; margin-top: -4mm }
+  .sign .cf { position: absolute; bottom: 9mm; width: 36mm }
+  .sign .cf.l { left: 12mm } .sign .cf.r { right: 12mm }
+  .blankcard { display: flex; align-items: center; gap: 6mm }
+  .paren { font-family: 'Jua'; font-size: 86mm; line-height: 1 }
+  .blankbox { width: 92mm; height: 78mm; border: .5mm dashed #333; border-radius: 6mm; display: flex; align-items: flex-end;
+              justify-content: center; font-family: 'Jua'; font-size: 4mm; color: #666; padding-bottom: 3mm }
+
+  /* ── ② 처마 ── */
+  .awn-row { display: flex; justify-content: center; gap: 6mm; flex: 1; align-items: flex-start }
+  .awn { width: 134mm; height: 166.5mm }
+  .awn text { font-family: 'Jua' }
+
+  /* ── ③ 메뉴판 ── */
+  .menu { flex: 1; border: .8mm solid #111; border-radius: 6mm; padding: 5mm 6mm; display: flex; flex-direction: column; position: relative }
+  .menu::before { content: ''; position: absolute; inset: 1.8mm; border: .35mm solid #111; border-radius: 4.5mm; pointer-events: none }
+  .menu-title { display: flex; align-items: center; justify-content: center; gap: 4mm }
+  .menu-title img { width: 30mm }
+  .price-rule { display: flex; align-items: center; justify-content: center; gap: 2.5mm; font-family: 'Jua'; font-size: 6mm; margin: 1mm 0 3mm }
+  .mrow { display: flex; align-items: center; gap: 4mm; height: 38mm; border-bottom: .35mm dashed #777; padding: 0 2mm }
+  .mrow .f { width: 50mm }
+  .mrow .ing { width: 30mm; height: 30mm; object-fit: contain }
+  .mrow .nm { flex: 1; text-align: center }
+  .mrow .nm .hol { font-size: 15mm; --sw: .09em }
+  .mrow .pr { display: flex; gap: 2mm }
+  .newflavor { margin-top: 4mm; border: .5mm dashed #333; border-radius: 4mm; flex: 1; display: flex; align-items: center; gap: 5mm; padding: 3mm 5mm }
+  .newflavor .t { font-family: 'Jua'; font-size: 6.2mm; line-height: 1.6 }
+
+  /* ── ④ 속 재료 카드 ── */
+  .ing-grid { display: grid; grid-template-columns: repeat(3, 58mm); grid-auto-rows: 46mm; gap: 3.5mm; justify-content: center }
+  .ingcard { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1mm; border-radius: 3mm }
+  .ingcard img { height: 28mm; max-width: 42mm; object-fit: contain }
+  .ingcard .hol { font-size: 8.5mm; --sw: .1em }
+  .ingcard .draw { width: 40mm; height: 28mm; border: .35mm dotted #777; border-radius: 3mm; display: flex; align-items: center; justify-content: center; font-family: 'Jua'; font-size: 3.4mm; color: #777 }
+  .ingcard .lbl { font-family: 'Jua'; font-size: 5mm }
+
+  /* ── ⑤ 붕어빵 틀 ── */
+  .mold { width: 172mm; margin: 0 auto }
+  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; flex: 1; margin-top: 2mm }
+  .step { border: .45mm solid #111; border-radius: 4mm; padding: 3mm; display: flex; flex-direction: column }
+  .step .h { display: flex; align-items: center; gap: 2mm; font-family: 'Jua'; font-size: 5.4mm }
+  .step .space { flex: 1; border: .3mm dotted #888; border-radius: 3mm; margin-top: 2mm; display: flex; align-items: center; justify-content: center; font-family: 'Jua'; color: #888; font-size: 3.4mm }
+
+  /* ── ⑥ 역할 카드 / ⑩ 손님 카드 ── */
+  .cards { display: grid; grid-template-columns: repeat(2, 92mm); grid-auto-rows: 82mm; gap: 4mm; justify-content: center }
+  .rc { position: relative; display: flex; align-items: center; gap: 3mm; padding: 9mm 4mm 4mm; border-radius: 4mm }
+  .rc .hole { top: 2.5mm; left: calc(50% - 3mm) }
+  .rc .pic { width: 40mm; height: 64mm; object-fit: contain; flex: none }
+  .rc .txt { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2mm; text-align: center }
+  .rc .role { font-size: 11.5mm; --sw: .1em; line-height: 1.1; text-align: center }
+  .rc .duty { font-family: 'Jua'; font-size: 4mm; line-height: 1.35 }
+  .rc .nl { font-family: 'Jua'; font-size: 4mm }
+  .rc .nl i { display: inline-block; width: 22mm; border-bottom: .35mm solid #111; height: 4mm }
+  .talk { display: flex; flex-direction: column; gap: 2.2mm; width: 100% }
+  .bubble { border: .4mm solid #111; border-radius: 4mm; padding: 1.4mm 3mm; font-family: 'Jua'; font-size: 4.4mm; position: relative; background: #fff }
+  .bubble::after { content: ''; position: absolute; left: 6mm; bottom: -1.9mm; width: 3mm; height: 3mm; background: #fff;
+                   border-right: .4mm solid #111; border-bottom: .4mm solid #111; transform: rotate(45deg) }
+  .minis { display: flex; gap: 1.5mm; justify-content: center }
+  .minis img { width: 10mm; height: 10mm; object-fit: contain }
+
+  /* ── ⑦ 붕어빵 만들기 ── */
+  .fishrow { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3mm }
+  .fishbox { width: 91mm; display: flex; flex-direction: column; align-items: center }
+  .fishbox img { width: 89mm }
+  .side { font-family: 'Jua'; font-size: 4.4mm; display: flex; align-items: center; gap: 1.5mm; margin-bottom: 1.5mm }
+  .side span { border: .4mm solid #111; border-radius: 3mm; padding: 0 2.5mm }
+  .rowlabel { font-family: 'Jua'; font-size: 5mm; margin: 1mm 0 1mm }
+  .howto { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-top: auto }
+  .how { border: .45mm solid #111; border-radius: 4mm; padding: 2.5mm; font-size: 3.5mm; line-height: 1.4; min-height: 40mm }
+  .how .h { display: flex; align-items: center; gap: 1.5mm; font-family: 'Jua'; font-size: 4.8mm; margin-bottom: 1mm }
+  .how img { width: 30mm; margin: 1mm auto 0 }
+
+  /* ── ⑧ 봉투 ── */
+  .bag-half { height: 148.5mm; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10mm 16mm }
+  .bag-half.back { transform: rotate(180deg) }
+  .bag-fold { position: absolute; left: 0; right: 0; top: 148.5mm; border-top: .5mm dashed #333 }
+  .fold-label { position: absolute; right: 16mm; top: 141.5mm; font-family: 'Jua'; font-size: 3.6mm; color: #333 }
+  .staple { position: absolute; top: 0; bottom: 0; width: 9mm; border-right: .35mm dotted #777; display: flex; align-items: center; justify-content: center }
+  .staple.r { right: 0; border-right: 0; border-left: .35mm dotted #777 }
+  .staple span { writing-mode: vertical-rl; font-family: 'Jua'; font-size: 3.4mm; color: #777; letter-spacing: 1mm }
+  .bag-tag { position: absolute; top: 7mm; left: 14mm; right: 14mm; display: flex; justify-content: space-between; font-family: 'Jua'; font-size: 4mm }
+
+  /* ── ⑨ 모자 띠 ── */
+  .strip { height: 74mm; display: flex; align-items: center; position: relative; border-radius: 3mm }
+  .strip .glue { position: absolute; right: 0; top: 0; bottom: 0; width: 15mm; border-left: .4mm solid #111; display: flex; align-items: center; justify-content: center }
+  .strip .glue span { writing-mode: vertical-rl; font-family: 'Jua'; font-size: 4.2mm; background: #fff; padding: 1mm 0 }
+
+  /* ── ⑪ 동전 ── */
+  .coinrow { display: flex; align-items: center; gap: 4mm; justify-content: center; height: 44mm; border-bottom: .35mm dashed #999 }
+  .coinrow:last-child { border-bottom: 0 }
+  .whobox { width: 30mm; height: 30mm; border: .4mm solid #111; border-radius: 4mm; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 3mm; font-family: 'Jua'; font-size: 4mm }
+</style>
+</head>
+<body>
+
+<!-- ───────────── 0. 교사용 안내 ───────────── -->
+<section class="page guide">
+  <h1>우리 반 붕어빵 가게 · 역할놀이 꾸미기 도안</h1>
+  <p class="meta">유아 15명 기준 · A4 흑백 출력용 · 그림은 AI(GPT 이미지 생성)로 만든 색칠용 선화입니다.</p>
+
+  <h2>놀이 흐름</h2>
+  <ol>
+    <li><b>꾸미기</b> (2~3일에 나눠서): 모두가 처마 1칸, 붕어빵 2개, 봉투, 모자 띠, 손님 카드, 동전 4개를 색칠하고 오려요. 팀별로 간판·메뉴판·붕어빵 틀을 맡아요.</li>
+    <li><b>가게 차리기</b> (10분): 책상 앞에 처마를 이어 붙이고, 간판 글자를 끈에 꿰어 걸고, 메뉴판·붕어빵 틀·속 재료 카드를 놓아요.</li>
+    <li><b>장사하기</b> (3판 × 10분): 팀이 돌아가며 가게를 열어요. 한 판에 가게 5명, 손님 10명.</li>
+    <li><b>이야기 나누기</b> (10분): 어떤 맛이 많이 팔렸나요? 손님일 때와 가게 주인일 때 무엇이 달랐나요?</li>
+  </ol>
+
+  <h2>15명 역할 돌아가며 하기</h2>
+  <table>
+    <tr><th></th><th class="tc">1판</th><th class="tc">2판</th><th class="tc">3판</th></tr>
+    <tr><th>가게 (5명)</th><td class="tc">가팀 (1~5번)</td><td class="tc">나팀 (6~10번)</td><td class="tc">다팀 (11~15번)</td></tr>
+    <tr><th>손님 (10명)</th><td class="tc">나팀 + 다팀</td><td class="tc">가팀 + 다팀</td><td class="tc">가팀 + 나팀</td></tr>
+  </table>
+  <p style="margin-top:1.5mm">가게 5명 자리: <b>굽는 사람 2</b> · <b>포장하는 사람 1</b> · <b>계산하는 사람 1</b> · <b>홍보하는 사람 1</b> → 모든 아이가 가게 1번, 손님 2번을 해요.</p>
+  <p><b>가격 약속</b>: 붕어빵 1개 = 동전 2개. 한 사람에게 동전 4개를 주면 손님일 때 1개씩, 모두 2개를 살 수 있어요.
+     15명 × 2개 = 30개로, 아이들이 만든 붕어빵 수(1인 2개)와 딱 맞아요.</p>
+
+  <h2>출력 수량표</h2>
+  <table>
+    <tr><th class="tc">번호</th><th>도안</th><th class="tc">매수</th><th>누가 꾸미나요</th></tr>
+    <tr><td class="tc">①</td><td>간판 글자 카드 "(&nbsp;&nbsp;&nbsp;) 붕어빵 가게" (1장 2글자)</td><td class="tc">3</td><td>가팀: 한 글자씩, 빈칸 카드는 다 함께 가게 이름 짓기</td></tr>
+    <tr><td class="tc">②</td><td>가게 처마 꾸미기 (1장 2칸)</td><td class="tc">8</td><td>모두 1칸씩 → 15칸을 이으면 약 2m</td></tr>
+    <tr><td class="tc">③</td><td>메뉴판 꾸미기</td><td class="tc">1~3</td><td>나팀</td></tr>
+    <tr><td class="tc">④</td><td>속 재료 카드 (1장 15개)</td><td class="tc">3</td><td>나팀 → 팥·슈크림·고구마·치즈 36개 + 새로운 맛 9개</td></tr>
+    <tr><td class="tc">⑤</td><td>붕어빵 틀 · 굽는 순서</td><td class="tc">2</td><td>다팀 → 굽는 사람 2명이 하나씩 사용</td></tr>
+    <tr><td class="tc">⑥</td><td>가게 역할 카드 (5명 + 가게 말 카드)</td><td class="tc">3</td><td>팀마다 자기 팀 1장</td></tr>
+    <tr><td class="tc">⑦</td><td>내 붕어빵 만들기 (앞·뒤 2세트)</td><td class="tc">15</td><td>모두 (1인 붕어빵 2개 → 30개)</td></tr>
+    <tr><td class="tc">⑧</td><td>붕어빵 봉투</td><td class="tc">15</td><td>모두</td></tr>
+    <tr><td class="tc">⑨</td><td>가게 모자 띠</td><td class="tc">15</td><td>모두 (가게 차례일 때 써요)</td></tr>
+    <tr><td class="tc">⑩</td><td>손님 카드 (1장 6개)</td><td class="tc">3</td><td>모두 (18개, 3개 여유)</td></tr>
+    <tr><td class="tc">⑪</td><td>붕어빵 동전 (1장 20개)</td><td class="tc">3</td><td>모두 (한 줄 4개 = 1인분)</td></tr>
+    <tr><td class="tc">⑫</td><td>우리 가게 색칠하기</td><td class="tc">15</td><td>선택: 먼저 끝난 아이, 집에 가져가기</td></tr>
+  </table>
+
+  <div class="two">
+    <div>
+      <h2>준비물</h2>
+      <p>색연필·크레파스·사인펜, 유아용 가위, 풀, 투명테이프, 스테이플러(교사), 펀치, 털실이나 끈(간판·목걸이).</p>
+      <p>①②⑥⑨⑩⑪은 두꺼운 종이(120~180g)에 출력하면 오래 써요.</p>
+    </div>
+    <div>
+      <h2>도움 팁</h2>
+      <p>가위질이 어려운 아이는 교사가 미리 네모로 크게 잘라 주고 마무리만 하게 해요.
+         붕어빵 앞·뒤는 교사가 스테이플러로 3~4번 집어 주면 빨리 끝나요(입 쪽은 열어 두기).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── ① 간판 글자 카드 (3장) ───────────── -->
+<section class="page bleed">
+  <div class="sign">
+    <span class="hole" style="left:16mm;top:10mm"></span><span class="hole" style="right:16mm;top:10mm"></span>
+    <div class="tag">① 간판 글자 카드 · 1 / 6 · 우리 가게 이름을 지어 써요</div>
+    <div class="blankcard"><span class="paren">(</span><div class="blankbox">가게 이름 쓰기</div><span class="paren">)</span></div>
+    <div class="who">꾸민 친구 <span class="line"></span></div>
+  </div>
+  <div class="sign">
+    <span class="hole" style="left:16mm;top:10mm"></span><span class="hole" style="right:16mm;top:10mm"></span>
+    <div class="tag">① 간판 글자 카드 · 2 / 6</div>
+    <b class="hol big">붕</b>
+    <img class="cf l flip" src="../assets/img/fish.png" alt=""><img class="cf r" src="../assets/img/fish.png" alt="">
+    <div class="who">꾸민 친구 <span class="line"></span></div>
+  </div>
+</section>
+<section class="page bleed">
+  <div class="sign">
+    <span class="hole" style="left:16mm;top:10mm"></span><span class="hole" style="right:16mm;top:10mm"></span>
+    <div class="tag">① 간판 글자 카드 · 3 / 6</div>
+    <b class="hol big">어</b>
+    <img class="cf l flip" src="../assets/img/fish.png" alt=""><img class="cf r" src="../assets/img/fish.png" alt="">
+    <div class="who">꾸민 친구 <span class="line"></span></div>
+  </div>
+  <div class="sign">
+    <span class="hole" style="left:16mm;top:10mm"></span><span class="hole" style="right:16mm;top:10mm"></span>
+    <div class="tag">① 간판 글자 카드 · 4 / 6</div>
+    <b class="hol big">빵</b>
+    <img class="cf l flip" src="../assets/img/fish.png" alt=""><img class="cf r" src="../assets/img/fish.png" alt="">
+    <div class="who">꾸민 친구 <span class="line"></span></div>
+  </div>
+</section>
+<section class="page bleed">
+  <div class="sign">
+    <span class="hole" style="left:16mm;top:10mm"></span><span class="hole" style="right:16mm;top:10mm"></span>
+    <div class="tag">① 간판 글자 카드 · 5 / 6</div>
+    <b class="hol big">가</b>
+    <img class="cf l flip" src="../assets/img/fish.png" alt=""><img class="cf r" src="../assets/img/fish.png" alt="">
+    <div class="who">꾸민 친구 <span class="line"></span></div>
+  </div>
+  <div class="sign">
+    <span class="hole" style="left:16mm;top:10mm"></span><span class="hole" style="right:16mm;top:10mm"></span>
+    <div class="tag">① 간판 글자 카드 · 6 / 6</div>
+    <b class="hol big">게</b>
+    <img class="cf l flip" src="../assets/img/fish.png" alt=""><img class="cf r" src="../assets/img/fish.png" alt="">
+    <div class="who">꾸민 친구 <span class="line"></span></div>
+  </div>
+</section>
+
+<!-- ───────────── ② 가게 처마 꾸미기 (가로) ───────────── -->
+<section class="page land">
+  <div class="hd"><span class="num">2</span>가게 처마 꾸미기 · 한 사람이 1칸씩 색칠하고 오려요 → '풀칠'에 옆 칸을 이어 붙여요 (15칸 ≈ 2m)</div>
+  <div class="awn-row">
+    <!-- 같은 처마 칸 2개 -->
+    <svg class="awn" viewBox="0 0 140 174" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+      <defs>
+        <pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="3" height="3" fill="#fff"/><line x1="0" y1="0" x2="0" y2="3" stroke="#aaa" stroke-width=".7"/>
+        </pattern>
+      </defs>
+      <rect x="130" y="0" width="10" height="140" fill="url(#hatch)" stroke="#111" stroke-width=".4"/>
+      <text x="135" y="70" font-size="4.2" text-anchor="middle" writing-mode="tb" fill="#111">풀칠</text>
+      <path d="M0,0 H130 V140 A32.5,32.5 0 0 1 65,140 A32.5,32.5 0 0 1 0,140 Z" fill="#fff" stroke="#111" stroke-width=".9"/>
+      <line x1="0" y1="20" x2="130" y2="20" stroke="#111" stroke-width=".6"/>
+      <line x1="65" y1="20" x2="65" y2="140" stroke="#111" stroke-width=".6"/>
+      <path d="M2,140 A30.5,30.5 0 0 0 63,140 M67,140 A30.5,30.5 0 0 0 128,140" fill="none" stroke="#111" stroke-width=".35" stroke-dasharray="1.6 1.4"/>
+      <!-- 윗단 물결 -->
+      <path d="M4,10 q6,-5 12,0 t12,0 t12,0 t12,0 t12,0 t12,0 t12,0 t12,0 t12,0 t12,0" fill="none" stroke="#111" stroke-width=".5"/>
+      <!-- 둘째 줄무늬의 물방울 무늬 -->
+      <g fill="none" stroke="#111" stroke-width=".45">
+        <circle cx="80" cy="35" r="4"/><circle cx="104" cy="35" r="4"/><circle cx="92" cy="55" r="4"/><circle cx="80" cy="75" r="4"/>
+        <circle cx="104" cy="75" r="4"/><circle cx="92" cy="95" r="4"/><circle cx="80" cy="115" r="4"/><circle cx="104" cy="115" r="4"/>
+        <circle cx="120" cy="55" r="3"/><circle cx="120" cy="95" r="3"/><circle cx="72" cy="95" r="2.5"/><circle cx="72" cy="55" r="2.5"/>
+      </g>
+      <!-- 첫째 줄무늬: 자유롭게 그리는 칸 -->
+      <text x="32.5" y="80" font-size="4" text-anchor="middle" fill="#999">여기는</text>
+      <text x="32.5" y="86" font-size="4" text-anchor="middle" fill="#999">마음대로 그려요</text>
+      <image href="../assets/img/fish.png" x="13" y="140" width="39" height="26"/>
+      <image href="../assets/img/fish.png" x="78" y="140" width="39" height="26" transform="translate(195 0) scale(-1 1)"/>
+      <text x="4" y="172" font-size="3.4" fill="#555">이름</text>
+    </svg>
+    <svg class="awn" viewBox="0 0 140 174" xmlns="http://www.w3.org/2000/svg">
+      <rect x="130" y="0" width="10" height="140" fill="url(#hatch)" stroke="#111" stroke-width=".4"/>
+      <text x="135" y="70" font-size="4.2" text-anchor="middle" writing-mode="tb" fill="#111">풀칠</text>
+      <path d="M0,0 H130 V140 A32.5,32.5 0 0 1 65,140 A32.5,32.5 0 0 1 0,140 Z" fill="#fff" stroke="#111" stroke-width=".9"/>
+      <line x1="0" y1="20" x2="130" y2="20" stroke="#111" stroke-width=".6"/>
+      <line x1="65" y1="20" x2="65" y2="140" stroke="#111" stroke-width=".6"/>
+      <path d="M2,140 A30.5,30.5 0 0 0 63,140 M67,140 A30.5,30.5 0 0 0 128,140" fill="none" stroke="#111" stroke-width=".35" stroke-dasharray="1.6 1.4"/>
+      <path d="M4,10 q6,-5 12,0 t12,0 t12,0 t12,0 t12,0 t12,0 t12,0 t12,0 t12,0 t12,0" fill="none" stroke="#111" stroke-width=".5"/>
+      <g fill="none" stroke="#111" stroke-width=".45">
+        <circle cx="80" cy="35" r="4"/><circle cx="104" cy="35" r="4"/><circle cx="92" cy="55" r="4"/><circle cx="80" cy="75" r="4"/>
+        <circle cx="104" cy="75" r="4"/><circle cx="92" cy="95" r="4"/><circle cx="80" cy="115" r="4"/><circle cx="104" cy="115" r="4"/>
+        <circle cx="120" cy="55" r="3"/><circle cx="120" cy="95" r="3"/><circle cx="72" cy="95" r="2.5"/><circle cx="72" cy="55" r="2.5"/>
+      </g>
+      <text x="32.5" y="80" font-size="4" text-anchor="middle" fill="#999">여기는</text>
+      <text x="32.5" y="86" font-size="4" text-anchor="middle" fill="#999">마음대로 그려요</text>
+      <image href="../assets/img/fish.png" x="13" y="140" width="39" height="26"/>
+      <image href="../assets/img/fish.png" x="78" y="140" width="39" height="26" transform="translate(195 0) scale(-1 1)"/>
+      <text x="4" y="172" font-size="3.4" fill="#555">이름</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ───────────── ③ 메뉴판 꾸미기 ───────────── -->
+<section class="page">
+  <div class="hd"><span class="num">3</span>메뉴판 꾸미기<span class="name">꾸민 친구<i></i></span></div>
+  <div class="menu">
+    <div class="menu-title">
+      <img class="flip" src="../assets/img/fish.png" alt="">
+      <b class="hol" style="font-size:22mm;--sw:.09em">메뉴판</b>
+      <img src="../assets/img/fish.png" alt="">
+    </div>
+    <div class="price-rule">붕어빵 1개 =
+      <span class="coin" style="--d:11mm"><img src="../assets/img/fish.png" alt=""></span>
+      <span class="coin" style="--d:11mm"><img src="../assets/img/fish.png" alt=""></span> 동전 2개</div>
+    <div class="mrow"><img class="f" src="../assets/img/fish.png" alt=""><img class="ing" src="../assets/img/filling-redbean.png" alt=""><div class="nm"><b class="hol">팥</b></div>
+      <span class="pr"><span class="coin" style="--d:17mm"><img src="../assets/img/fish.png" alt=""></span><span class="coin" style="--d:17mm"><img src="../assets/img/fish.png" alt=""></span></span></div>
+    <div class="mrow"><img class="f" src="../assets/img/fish.png" alt=""><img class="ing" src="../assets/img/filling-cream.png" alt=""><div class="nm"><b class="hol">슈크림</b></div>
+      <span class="pr"><span class="coin" style="--d:17mm"><img src="../assets/img/fish.png" alt=""></span><span class="coin" style="--d:17mm"><img src="../assets/img/fish.png" alt=""></span></span></div>
+    <div class="mrow"><img class="f" src="../assets/img/fish.png" alt=""><img class="ing" src="../assets/img/filling-potato.png" alt=""><div class="nm"><b class="hol">고구마</b></div>
+      <span class="pr"><span class="coin" style="--d:17mm"><img src="../assets/img/fish.png" alt=""></span><span class="coin" style="--d:17mm"><img src="../assets/img/fish.png" alt=""></span></span></div>
+    <div class="mrow"><img class="f" src="../assets/img/fish.png" alt=""><img class="ing" src="../assets/img/filling-cheese.png" alt=""><div class="nm"><b class="hol">치즈</b></div>
+      <span class="pr"><span class="coin" style="--d:17mm"><img src="../assets/img/fish.png" alt=""></span><span class="coin" style="--d:17mm"><img src="../assets/img/fish.png" alt=""></span></span></div>
+    <div class="newflavor">
+      <img src="../assets/img/fish.png" alt="" style="width:52mm">
+      <div class="t">새로운 맛을 만들어요!<br>( <span class="line" style="width:40mm"></span> ) 맛 붕어빵<br>동전 ( &nbsp;&nbsp;&nbsp; )개</div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── ④ 속 재료 카드 ───────────── -->
+<section class="page">
+  <div class="hd"><span class="num">4</span>속 재료 카드 · 색칠하고 점선을 따라 오려요 → 붕어빵 입 속에 쏙!<span class="name">이름<i></i></span></div>
+  <div class="ing-grid">
+    <div class="ingcard cut"><img src="../assets/img/filling-redbean.png" alt=""><b class="hol">팥</b></div>
+    <div class="ingcard cut"><img src="../assets/img/filling-redbean.png" alt=""><b class="hol">팥</b></div>
+    <div class="ingcard cut"><img src="../assets/img/filling-redbean.png" alt=""><b class="hol">팥</b></div>
+    <div class="ingcard cut"><img src="../assets/img/filling-cream.png" alt=""><b class="hol">슈크림</b></div>
+    <div class="ingcard cut"><img src="../assets/img/filling-cream.png" alt=""><b class="hol">슈크림</b></div>
+    <div class="ingcard cut"><img src="../assets/img/filling-cream.png" alt=""><b class="hol">슈크림</b></div>
+    <div class="ingcard cut"><img src="../assets/img/filling-potato.png" alt=""><b class="hol">고구마</b></div>
+    <div class="ingcard cut"><img src="../assets/img/filling-potato.png" alt=""><b class="hol">고구마</b></div>
+    <div class="ingcard cut"><img src="../assets/img/filling-potato.png" alt=""><b class="hol">고구마</b></div>
+    <div class="ingcard cut"><img src="../assets/img/filling-cheese.png" alt=""><b class="hol">치즈</b></div>
+    <div class="ingcard cut"><img src="../assets/img/filling-cheese.png" alt=""><b class="hol">치즈</b></div>
+    <div class="ingcard cut"><img src="../assets/img/filling-cheese.png" alt=""><b class="hol">치즈</b></div>
+    <div class="ingcard cut"><div class="draw">새로운 맛을 그려요</div><span class="lbl">( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ) 맛</span></div>
+    <div class="ingcard cut"><div class="draw">새로운 맛을 그려요</div><span class="lbl">( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ) 맛</span></div>
+    <div class="ingcard cut"><div class="draw">새로운 맛을 그려요</div><span class="lbl">( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ) 맛</span></div>
+  </div>
+</section>
+
+<!-- ───────────── ⑤ 붕어빵 틀 · 굽는 순서 ───────────── -->
+<section class="page">
+  <div class="hd"><span class="num">5</span>붕어빵 틀 · 굽는 사람이 써요<span class="name">꾸민 친구<i></i></span></div>
+  <div style="text-align:center"><b class="hol" style="font-size:16mm">붕어빵 틀</b></div>
+  <img class="mold" src="../assets/img/mold.png" alt="">
+  <div style="text-align:center;margin-top:3mm"><b class="hol" style="font-size:10mm">붕어빵 굽는 순서</b></div>
+  <div class="steps">
+    <div class="step"><div class="h"><span class="num">1</span>반죽을 부어요</div><div class="space">그림을 그려요</div></div>
+    <div class="step"><div class="h"><span class="num">2</span>속 재료를 넣어요</div><div class="space">그림을 그려요</div></div>
+    <div class="step"><div class="h"><span class="num">3</span>뚜껑 덮고 뒤집어요</div><div class="space">그림을 그려요</div></div>
+    <div class="step"><div class="h"><span class="num">4</span>꺼내서 봉투에 담아요</div><div class="space">그림을 그려요</div></div>
+  </div>
+</section>
+
+<!-- ───────────── ⑥ 가게 역할 카드 ───────────── -->
+<section class="page">
+  <div class="hd"><span class="num">6</span>가게 역할 카드 · 펀치로 구멍을 뚫고 끈을 달아 목에 걸어요<span class="name">팀<i style="width:20mm"></i></span></div>
+  <div class="cards">
+    <div class="rc cut"><span class="hole"></span><img class="pic" src="../assets/img/baker.png" alt="">
+      <div class="txt"><b class="hol role">굽는<br>사람</b><span class="duty">틀에 속을 넣고<br>붕어빵을 구워요</span><span class="nl">이름 <i></i></span></div></div>
+    <div class="rc cut"><span class="hole"></span><img class="pic" src="../assets/img/baker.png" alt="">
+      <div class="txt"><b class="hol role">굽는<br>사람</b><span class="duty">틀에 속을 넣고<br>붕어빵을 구워요</span><span class="nl">이름 <i></i></span></div></div>
+    <div class="rc cut"><span class="hole"></span><img class="pic" src="../assets/img/packer.png" alt="">
+      <div class="txt"><b class="hol role">포장하는<br>사람</b><span class="duty">붕어빵을<br>봉투에 담아요</span><span class="nl">이름 <i></i></span></div></div>
+    <div class="rc cut"><span class="hole"></span><img class="pic" src="../assets/img/cashier.png" alt="">
+      <div class="txt"><b class="hol role">계산하는<br>사람</b><span class="duty">동전 2개를<br>받아요</span><span class="nl">이름 <i></i></span></div></div>
+    <div class="rc cut"><span class="hole"></span><img class="pic" src="../assets/img/promoter.png" alt="">
+      <div class="txt"><b class="hol role">홍보하는<br>사람</b><span class="duty">"붕어빵 사세요~"<br>크게 외쳐요</span><span class="nl">이름 <i></i></span></div></div>
+    <div class="rc cut" style="flex-direction:column;align-items:stretch;gap:2mm"><span class="hole"></span>
+      <div style="text-align:center"><b class="hol" style="font-size:9mm;--sw:.12em">가게에서 하는 말</b></div>
+      <div class="talk">
+        <span class="bubble">어서 오세요!</span>
+        <span class="bubble">무슨 맛 드릴까요?</span>
+        <span class="bubble">동전 2개예요.</span>
+        <span class="bubble">감사합니다! 또 오세요!</span>
+      </div></div>
+  </div>
+</section>
+
+<!-- ───────────── ⑦ 내 붕어빵 만들기 ───────────── -->
+<section class="page">
+  <div class="hd"><span class="num">7</span>내 붕어빵 만들기<span class="name">이름<i></i></span></div>
+  <div style="text-align:center"><b class="hol" style="font-size:14mm">붕어빵 모양을 꾸며요</b></div>
+  <div class="sub">앞·뒤를 모두 색칠하고 까만 선을 따라 오려요</div>
+  <div class="rowlabel">1번 붕어빵</div>
+  <div class="fishrow">
+    <div class="fishbox"><div class="side"><span>앞</span></div><img src="../assets/img/fish.png" alt=""></div>
+    <div class="fishbox"><div class="side"><span>뒤</span></div><img class="flip" src="../assets/img/fish.png" alt=""></div>
+  </div>
+  <div class="rowlabel">2번 붕어빵</div>
+  <div class="fishrow">
+    <div class="fishbox"><div class="side"><span>앞</span></div><img src="../assets/img/fish.png" alt=""></div>
+    <div class="fishbox"><div class="side"><span>뒤</span></div><img class="flip" src="../assets/img/fish.png" alt=""></div>
+  </div>
+  <div class="howto">
+    <div class="how"><div class="h"><span class="num">1</span>색칠해요</div>앞과 뒤를 모두 노릇노릇하게 칠해요.</div>
+    <div class="how"><div class="h"><span class="num">2</span>오려요</div>까만 테두리 선을 따라 오려요.</div>
+    <div class="how"><div class="h"><span class="num">3</span>붙여요</div>그림이 바깥으로 오게 겹치고, <b>입 쪽만 빼고</b> 테두리를 붙여요.</div>
+    <div class="how"><div class="h"><span class="num">4</span>속을 넣어요</div>입으로 속 재료 카드를 쏙!<img src="../assets/img/fish-half.png" alt=""></div>
+  </div>
+</section>
+
+<!-- ───────────── ⑧ 붕어빵 봉투 ───────────── -->
+<section class="page bleed">
+  <div class="staple"><span>스테이플러로 콕콕</span></div><div class="staple r"><span>스테이플러로 콕콕</span></div>
+  <div class="bag-half">
+    <div class="bag-tag"><span><span class="num" style="width:7mm;height:7mm">8</span> 붕어빵 봉투 · 앞</span><span>이름 <span class="line" style="width:30mm"></span></span></div>
+    <b class="hol" style="font-size:20mm">붕어빵</b>
+    <img src="../assets/img/fish.png" alt="" style="width:105mm;margin:2mm 0">
+    <div class="jua" style="font-size:7mm">따끈따끈 맛있게 드세요!</div>
+  </div>
+  <div class="fold-label">- - 접는 선 : 아래쪽을 뒤로 반 접어요 - -</div>
+  <div class="bag-fold"></div>
+  <div class="bag-half back">
+    <div class="jua" style="font-size:7mm;margin-bottom:3mm">( <span class="line" style="width:40mm"></span> ) 붕어빵 가게</div>
+    <div style="width:150mm;height:92mm;border:.45mm dashed #555;border-radius:5mm;display:flex;align-items:center;justify-content:center;font-family:'Jua';color:#888;font-size:4.4mm">봉투 뒤에 그리고 싶은 그림을 그려요</div>
+  </div>
+</section>
+
+<!-- ───────────── ⑨ 가게 모자 띠 (가로) ───────────── -->
+<section class="page land">
+  <div class="hd"><span class="num">9</span>가게 모자 띠 · 두 띠를 오려 '풀칠'에 이어 붙이고 머리 둘레에 맞춰 테이프로 고정해요<span class="name">이름<i></i></span></div>
+  <div class="strip cut" style="padding:0 20mm 0 6mm;justify-content:space-between">
+    <img src="../assets/img/fish.png" alt="" class="flip" style="width:62mm">
+    <div style="text-align:center"><b class="hol" style="font-size:19mm">붕어빵 가게</b>
+      <div class="jua" style="font-size:5.5mm;margin-top:1mm">사장님 <span class="line" style="width:40mm"></span></div></div>
+    <img src="../assets/img/fish.png" alt="" style="width:62mm">
+    <div class="glue"><span>풀칠</span></div>
+  </div>
+  <div style="height:6mm"></div>
+  <div class="strip cut" style="padding:0 20mm 0 6mm;justify-content:space-around">
+    <img src="../assets/img/fish.png" alt="" style="width:46mm">
+    <img src="../assets/img/fish-half.png" alt="" style="width:50mm">
+    <img src="../assets/img/fish.png" alt="" class="flip" style="width:46mm">
+    <img src="../assets/img/fish.png" alt="" style="width:46mm">
+    <div class="glue"><span>풀칠</span></div>
+  </div>
+</section>
+
+<!-- ───────────── ⑩ 손님 카드 ───────────── -->
+<section class="page">
+  <div class="hd"><span class="num">10</span>손님 카드 · 펀치로 구멍을 뚫고 끈을 달아 목에 걸어요</div>
+  <div class="cards">
+    <div class="rc cut"><span class="hole"></span><img class="pic" src="../assets/img/customer.png" alt="">
+      <div class="txt"><b class="hol role" style="font-size:14mm">손님</b><span class="nl">이름 <i></i></span>
+        <span class="bubble" style="font-size:3.8mm">( &nbsp;&nbsp;&nbsp;&nbsp; ) 맛 주세요!</span>
+        <span class="duty" style="font-size:3.4mm">먹고 싶은 맛에 ○ 해요</span>
+        <div class="minis"><img src="../assets/img/filling-redbean.png" alt=""><img src="../assets/img/filling-cream.png" alt=""><img src="../assets/img/filling-potato.png" alt=""><img src="../assets/img/filling-cheese.png" alt=""></div></div></div>
+    <div class="rc cut"><span class="hole"></span><img class="pic" src="../assets/img/customer.png" alt="">
+      <div class="txt"><b class="hol role" style="font-size:14mm">손님</b><span class="nl">이름 <i></i></span>
+        <span class="bubble" style="font-size:3.8mm">( &nbsp;&nbsp;&nbsp;&nbsp; ) 맛 주세요!</span>
+        <span class="duty" style="font-size:3.4mm">먹고 싶은 맛에 ○ 해요</span>
+        <div class="minis"><img src="../assets/img/filling-redbean.png" alt=""><img src="../assets/img/filling-cream.png" alt=""><img src="../assets/img/filling-potato.png" alt=""><img src="../assets/img/filling-cheese.png" alt=""></div></div></div>
+    <div class="rc cut"><span class="hole"></span><img class="pic" src="../assets/img/customer.png" alt="">
+      <div class="txt"><b class="hol role" style="font-size:14mm">손님</b><span class="nl">이름 <i></i></span>
+        <span class="bubble" style="font-size:3.8mm">( &nbsp;&nbsp;&nbsp;&nbsp; ) 맛 주세요!</span>
+        <span class="duty" style="font-size:3.4mm">먹고 싶은 맛에 ○ 해요</span>
+        <div class="minis"><img src="../assets/img/filling-redbean.png" alt=""><img src="../assets/img/filling-cream.png" alt=""><img src="../assets/img/filling-potato.png" alt=""><img src="../assets/img/filling-cheese.png" alt=""></div></div></div>
+    <div class="rc cut"><span class="hole"></span><img class="pic" src="../assets/img/customer.png" alt="">
+      <div class="txt"><b class="hol role" style="font-size:14mm">손님</b><span class="nl">이름 <i></i></span>
+        <span class="bubble" style="font-size:3.8mm">( &nbsp;&nbsp;&nbsp;&nbsp; ) 맛 주세요!</span>
+        <span class="duty" style="font-size:3.4mm">먹고 싶은 맛에 ○ 해요</span>
+        <div class="minis"><img src="../assets/img/filling-redbean.png" alt=""><img src="../assets/img/filling-cream.png" alt=""><img src="../assets/img/filling-potato.png" alt=""><img src="../assets/img/filling-cheese.png" alt=""></div></div></div>
+    <div class="rc cut"><span class="hole"></span><img class="pic" src="../assets/img/customer.png" alt="">
+      <div class="txt"><b class="hol role" style="font-size:14mm">손님</b><span class="nl">이름 <i></i></span>
+        <span class="bubble" style="font-size:3.8mm">( &nbsp;&nbsp;&nbsp;&nbsp; ) 맛 주세요!</span>
+        <span class="duty" style="font-size:3.4mm">먹고 싶은 맛에 ○ 해요</span>
+        <div class="minis"><img src="../assets/img/filling-redbean.png" alt=""><img src="../assets/img/filling-cream.png" alt=""><img src="../assets/img/filling-potato.png" alt=""><img src="../assets/img/filling-cheese.png" alt=""></div></div></div>
+    <div class="rc cut"><span class="hole"></span><img class="pic" src="../assets/img/customer.png" alt="">
+      <div class="txt"><b class="hol role" style="font-size:14mm">손님</b><span class="nl">이름 <i></i></span>
+        <span class="bubble" style="font-size:3.8mm">( &nbsp;&nbsp;&nbsp;&nbsp; ) 맛 주세요!</span>
+        <span class="duty" style="font-size:3.4mm">먹고 싶은 맛에 ○ 해요</span>
+        <div class="minis"><img src="../assets/img/filling-redbean.png" alt=""><img src="../assets/img/filling-cream.png" alt=""><img src="../assets/img/filling-potato.png" alt=""><img src="../assets/img/filling-cheese.png" alt=""></div></div></div>
+  </div>
+</section>
+
+<!-- ───────────── ⑪ 붕어빵 동전 ───────────── -->
+<section class="page">
+  <div class="hd"><span class="num">11</span>붕어빵 동전 · 한 줄(4개)이 한 사람 몫이에요 · 붕어빵 1개 = 동전 2개</div>
+  <div id="coins"></div>
+</section>
+
+<!-- ───────────── ⑫ 우리 가게 색칠하기 ───────────── -->
+<section class="page">
+  <div class="hd"><span class="num">12</span>우리 가게 색칠하기<span class="name">이름<i></i></span></div>
+  <div style="text-align:center"><b class="hol" style="font-size:13mm">우리 붕어빵 가게를 꾸며요</b></div>
+  <div class="sub">지붕 위 간판에 우리 가게 이름을 써 보세요</div>
+  <img src="../assets/img/stall.png" alt="" style="height:218mm;margin:0 auto">
+</section>
+
+<script>
+  // 동전 5줄 × 4개
+  const coins = document.getElementById('coins');
+  for (let r = 0; r < 5; r++) {
+    const row = document.createElement('div');
+    row.className = 'coinrow';
+    row.innerHTML = '<div class="whobox">이름</div>' +
+      '<span class="coin"><img src="../assets/img/fish.png" alt=""><b>붕어빵 동전</b></span>'.repeat(4);
+    coins.appendChild(row);
+  }
+  // 속이 빈 글자: 위에 흰 글자를 한 번 더 겹쳐 테두리만 남깁니다
+  document.querySelectorAll('.hol').forEach(el => el.dataset.t = el.innerText);
+</script>
+</body>
+</html>
