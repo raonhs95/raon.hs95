@@ -33,3 +33,14 @@ Bold thick clean black outlines only, pure white background, no shading, no gray
 - 사람이 수정한 부분: 회색 잡티 제거·여백 자르기(`src/prepare_images.py`), 속 재료 그림을 4칸으로 분리, 한글은 모두 HTML 글자로 추가.
 - 다음에 적용할 프롬프트: 붕어빵 틀은 "cavities are completely empty, nothing inside"처럼 더 강하게 지정.
 - 결과 파일 위치: `assets/raw/` (원본), `assets/img/` (정리본)
+
+## 수업용 PPT (붕어빵가게_미술활동.pptx)
+
+- 작업 목적: 만 4~5세 15명에게 TV로 보여 주며 미술 활동을 진행할 10장짜리 PPT
+- 요청 요약: "붕어빵 가게 역할놀이 미술 활동 PPT 9~10장. 글은 짧고 크게, 그림 중심, 교사 말은 슬라이드 노트. 전환 효과와 그림 등장 애니메이션, 움직이는 GIF 1~2개."
+- 새 AI 그림 생성: 없음 (비용 0). GPT Image 2.6으로 GIF·색 입힌 그림을 만들 계획이었으나 크레딧 사용 승인이 나지 않아, 기존 선화 `assets/img/*.png`를 그대로 썼습니다.
+- 색 입히기: `src/ppt_assets.py`가 선화의 닫힌 흰 영역을 칸별로 채워 `assets/ppt/*-color.png`를 만듭니다 (붕어빵은 황금색, 팥은 팥색, 아이·가게는 따뜻한 파스텔).
+- 움직이는 그림: 같은 스크립트가 PIL로 GIF 2개를 그립니다. `fish-steam.gif`(김이 모락모락, 16프레임), `fish-swim.gif`(헤엄치는 붕어빵과 물방울, 16프레임).
+- 조판: `src/build_ppt.py` (python-pptx). 등장 애니메이션(확대·날아오기·나타나기·닦아내기)은 슬라이드 XML에 `<p:timing>`을 직접 넣었고, 전환은 밀어내기·닦아내기·덮기·확대·나타나기를 슬라이드마다 다르게 넣었습니다. 글꼴은 맑은 고딕.
+- 확인: LibreOffice로 PDF → 그림으로 바꿔 10장 모두 글자 넘침·겹침 확인, validate 통과. PowerPoint 실제 재생(애니메이션 순서)은 아직 확인하지 않았습니다.
+- 다음에 적용할 점: 아이·가게 그림 색은 칸 순서대로 자동으로 정해져 얼굴과 옷 색이 정확하지 않을 수 있습니다. 필요하면 AI로 색 입힌 그림을 따로 만들어 바꿉니다.
